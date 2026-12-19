@@ -1,0 +1,82 @@
+{
+  "model": "CatBoostRegressor",
+  "target": "posted_rate",
+  "split_strategy": "chronological 80% of distinct dates for training, latest 20% for holdout; shared cutoff for both feature sets",
+  "split_date": "2025-09-01",
+  "train_rows": 38477,
+  "holdout_rows": 9523,
+  "holdout_date_start": "2025-09-01",
+  "holdout_date_end": "2025-10-31",
+  "validation_model_iterations": 215,
+  "december_model_iterations": 221,
+  "validation_feature_holdout_metrics": {
+    "mae": 115.21059329548048,
+    "rmse": 634.7872695014172,
+    "r2": 0.8269715407889485
+  },
+  "december_feature_holdout_metrics": {
+    "mae": 125.79500802589271,
+    "rmse": 636.2713269959088,
+    "r2": 0.8261615549574286
+  },
+  "baseline_rate_per_mile_metrics": {
+    "mae": 256.9529387982172,
+    "rmse": 684.2479113135149,
+    "r2": 0.7989574036671688
+  },
+  "development_summary": {
+    "rows": 48000,
+    "columns": 14,
+    "date_start": "2025-01-01",
+    "date_end": "2025-10-31",
+    "missing_values": {
+      "weight": 300,
+      "market_index": 374
+    },
+    "duplicate_rows": 0,
+    "unique_pickup_locations": 64,
+    "unique_delivery_locations": 64,
+    "equipment_values": [
+      "Dry Van",
+      "Flatbed",
+      "Reefer"
+    ],
+    "target_min": 57.22,
+    "target_median": 2030.76,
+    "target_max": 25533.0
+  },
+  "validation_features": [
+    "pickup",
+    "delivery",
+    "equipment",
+    "pickup_lat",
+    "pickup_lon",
+    "delivery_lat",
+    "delivery_lon",
+    "market_index",
+    "quote_signal",
+    "distance",
+    "weight",
+    "days_since_start",
+    "day_of_week",
+    "month",
+    "day_of_month",
+    "day_of_year",
+    "day_of_year_sin",
+    "day_of_year_cos"
+  ],
+  "december_features": [
+    "pickup",
+    "delivery",
+    "equipment",
+    "distance",
+    "weight",
+    "days_since_start",
+    "day_of_week",
+    "month",
+    "day_of_month",
+    "day_of_year",
+    "day_of_year_sin",
+    "day_of_year_cos"
+  ]
+}

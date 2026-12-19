@@ -1,0 +1,71 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install FreightIQ dependencies",
+			"type": "process",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+			"args": [
+				"-m",
+				"pip",
+				"install",
+				"-r",
+				"requirements.txt"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Train, predict, and create report",
+			"type": "process",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+			"args": [
+				"train_model.py"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Stage FreightIQ submission files",
+			"type": "process",
+			"command": "git",
+			"args": [
+				"add",
+				"--",
+				".gitignore",
+				".vscode/settings.json",
+				".vscode/tasks.json",
+				"data/train_test.csv",
+				"data/validation.csv",
+				"data/validation_predictions_template.csv",
+				"data/december_chart_inputs.csv",
+				"december_predictions.csv",
+				"validation_predictions.csv",
+				"validation_metrics.json",
+				"scorer_results/candidate_december.png",
+				"train_model.py",
+				"score.py",
+				"requirements.txt",
+				"readme.md"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Review staged FreightIQ files",
+			"type": "process",
+			"command": "git",
+			"args": ["status", "--short", "--branch"],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": []
+		}
+	]
+}

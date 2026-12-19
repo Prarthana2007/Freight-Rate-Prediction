@@ -1,0 +1,5 @@
+matplotlib>=3.8,<4
+numpy>=1.26,<3
+pandas>=2.0,<3
+catboost>=1.2.8,<2
+reportlab>=4.2,<5
